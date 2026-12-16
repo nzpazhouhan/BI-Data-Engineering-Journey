@@ -31,97 +31,109 @@ Data Cleaning is an essential step in product data integration. Before matching 
 Clean data is the foundation of reliable data integration and product matching.
 
 
-Data Cleaning
-1. Definition
+# Data Cleaning
 
-Data Cleaning is the process of identifying and correcting inaccurate, incomplete, duplicate, or inconsistent data.
+## 1. Definition
 
-هدف: آماده‌سازی داده‌ها برای تحلیل دقیق و قابل اعتماد.
+Data Cleaning is the process of identifying and correcting inaccurate, incomplete, duplicate, or inconsistent data to improve data quality and reliability.
 
-2. Main Techniques
+## 2. Main Techniques
 
-2.1 Missing Value Handling
+### 2.1 Missing Value Handling
 
-شناسایی و مدیریت مقادیر خالی (NULL).
+Identifying and managing missing or NULL values in a dataset.
 
-SQL Example:
-
+**SQL Example:**
+```sql
 SELECT *
 FROM Products_Raw
 WHERE SalePrice IS NULL;
+```
 
-2.2 Duplicate Removal
+### 2.2 Duplicate Detection
 
-شناسایی رکوردهای تکراری.
+Identifying records that contain identical values in selected columns.
 
-SQL Example:
-
-SELECT ProductName, SalePrice, SalesSystem, COUNT(*) AS DuplicateCount
+**SQL Example:**
+```sql
+SELECT
+    ProductName,
+    SalePrice,
+    SalesSystem,
+    COUNT(*) AS DuplicateCount
 FROM Products_Raw
 GROUP BY ProductName, SalePrice, SalesSystem
 HAVING COUNT(*) > 1;
+```
 
-2.3 Whitespace Removal
+### 2.3 Whitespace Removal
 
-حذف فاصله‌های اضافی ابتدا و انتهای متن.
+Removing unnecessary spaces from the beginning and end of text values.
 
-SQL Example:
-
-SELECT TRIM(ProductName) AS CleanProductName
+**SQL Example:**
+```sql
+SELECT
+    ProductID,
+    TRIM(ProductName) AS CleanProductName
 FROM Products_Raw;
+```
 
-2.4 Text Standardization
+### 2.4 Text Standardization
 
-یکسان‌سازی شکل نوشتاری متن‌ها؛ مثلاً تبدیل حروف عربی به فارسی.
+Converting inconsistent text formats into a consistent format.
 
-SQL Example:
+For example, replacing Arabic characters with their Persian equivalents.
 
-SELECT REPLACE(
-           REPLACE(TRIM(ProductName), N'ي', N'ی'),
-           N'ك', N'ک'
-       ) AS NormalizedName
+**SQL Example:**
+```sql
+SELECT
+    REPLACE(
+        REPLACE(TRIM(ProductName), N'ي', N'ی'),
+        N'ك', N'ک'
+    ) AS NormalizedName
 FROM Products_Raw;
+```
 
-2.5 Data Type Correction
+### 2.5 Data Type Correction
 
-اصلاح نوع داده و تبدیل مقادیر به نوع مناسب.
+Converting columns or values into appropriate data types to ensure accurate calculations and comparisons.
 
-SQL Example:
-
-SELECT TRY_CONVERT(BIGINT, SalePrice) AS ConvertedPrice
+**SQL Example:**
+```sql
+SELECT
+    TRY_CONVERT(BIGINT, SalePrice) AS ConvertedPrice
 FROM Price_Test;
+```
 
-2.6 Invalid Value Detection
+### 2.6 Invalid Value Detection
 
-شناسایی مقادیر نامعتبر بر اساس قوانین کسب‌وکار.
+Identifying values that violate predefined business rules or logical conditions.
 
-SQL Example:
-
+**SQL Example:**
+```sql
 SELECT *
 FROM Products_Raw
 WHERE SalePrice IS NULL
    OR SalePrice <= 0
    OR ProductID <= 0
    OR TRIM(ProductName) = '';
+```
 
-3. Business Application
+## 3. Business Application
 
-Data Cleaning is an essential step in product data integration.
+Data Cleaning is an essential step in data integration and business intelligence projects.
 
-Before matching products from different sales systems, raw data must be checked and standardized.
+Before combining data from different sales systems, raw data must be checked, cleaned, and standardized.
 
-Examples:
+Common examples include:
 
-Removing unnecessary spaces from product names
+- Removing unnecessary spaces from product names.
+- Standardizing Persian and Arabic characters.
+- Detecting missing product codes.
+- Identifying invalid prices.
+- Detecting duplicate records.
+- Correcting inconsistent data types.
 
-Standardizing Persian and Arabic characters
-
-Detecting missing product codes
-
-Checking invalid prices
-
-Identifying duplicate records
-
-4. Key Takeaway
+## 4. Key Takeaway
 
 Clean data is the foundation of reliable data integration, product matching, and business intelligence.
